@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Cars - CarTrade</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #333;
+        }
+        
+        .logo h1 span {
+            color: #e63946;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover, nav a.active {
+            color: #e63946;
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #e63946;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #333;
+        }
+        
+        /* Hero Section */
+        .listings-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://picsum.photos/seed/cars/1920/600.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .listings-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .listings-hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-box {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            padding: 15px 25px;
+            background-color: #e63946;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .search-box button:hover {
+            background-color: #d62828;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin: 30px 0;
+        }
+        
+        .filter-section h2 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .filter-group {
+            margin-bottom: 15px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: #e63946;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #d62828;
+        }
+        
+        .btn-secondary {
+            background-color: #f1f1f1;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e1e1e1;
+        }
+        
+        /* Sort Options */
+        .sort-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .view-options {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .view-options button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #666;
+            padding: 5px;
+            transition: color 0.3s ease;
+        }
+        
+        .view-options button.active {
+            color: #e63946;
+        }
+        
+        .sort-by {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sort-by select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        /* Car Grid */
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .car-list {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .car-list.active {
+            display: flex;
+        }
+        
+        .car-grid.hidden {
+            display: none;
+        }
+        
+        /* Car Card */
+        .car-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .car-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .car-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .car-card:hover .car-image img {
+            transform: scale(1.05);
+        }
+        
+        .tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #e63946;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .car-details {
+            padding: 20px;
+        }
+        
+        .car-details h3 {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #e63946;
+            margin: 0 0 15px;
+        }
+        
+        .specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .specs span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        /* List View Styles */
+        .car-list .car-card {
+            display: flex;
+            flex-direction: row;
+            height: auto;
+        }
+        
+        .car-list .car-image {
+            width: 300px;
+            height: 200px;
+            flex-shrink: 0;
+        }
+        
+        .car-list .car-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        /* Pagination */
+        .listings-pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px 0;
+        }
+        
+        .page-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            color: #333;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .page-link:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .page-link.active {
+            background-color: #e63946;
+            color: #fff;
+            border-color: #e63946;
+        }
+        
+        /* Modal Styles */
+        .car-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .modal-header {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .modal-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .modal-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e63946;
+            margin-bottom: 20px;
+        }
+        
+        .modal-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .spec-item i {
+            color: #e63946;
+            font-size: 1.2rem;
+        }
+        
+        .spec-label {
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        
+        .modal-description {
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: #e63946;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: #e63946;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .car-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .modal-specs {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header .container {
+                padding: 10px 15px;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: #fff;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+            
+            nav ul.show {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .listings-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .listings-hero p {
+                font-size: 1rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                border-radius: 8px;
+            }
+            
+            .search-box input {
+                border-radius: 0;
+            }
+            
+            .search-box button {
+                border-radius: 0 0 8px 8px;
+            }
+            
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sort-options {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .car-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            
+            .car-list .car-card {
+                flex-direction: column;
+            }
+            
+            .car-list .car-image {
+                width: 100%;
+            }
+            
+            .modal-content {
+                margin: 0;
+                border-radius: 0;
+                min-height: 100vh;
+            }
+            
+            .modal-header {
+                height: 200px;
+            }
+            
+            .modal-title {
+                font-size: 1.5rem;
+            }
+            
+            .modal-price {
+                font-size: 1.3rem;
+            }
+            
+            .modal-specs {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .modal-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .listings-hero {
+                padding: 40px 0;
+            }
+            
+            .listings-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .car-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+            
+            .modal-actions {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Car<span>Trade</span></h1>
+            </div>
+            <nav>
+                  <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="Browsecars.html">Browse Cars</a></li>
+                    <li><a href="Rentalcar.html">Rentalcar</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </nav>
+           <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="listings-hero">
+            <div class="container">
+                <h1>Browse Our Inventory</h1>
+                <p>Find your perfect second-hand car from our extensive collection</p>
+                <div class="listings-search">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search by make, model, or year..." id="searchInput">
+                        <button id="searchBtn">Search</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <h2>Filter Your Search</h2>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label for="make">Make</label>
+                        <select id="make">
+                            <option value="">All Makes</option>
+                            <option value="tata">Tata</option>
+                            <option value="hyundai">Hyundai</option>
+                            <option value="honda">Honda</option>
+                            <option value="mahindra">Mahindra</option>
+                            <option value="bmw">BMW</option>
+                            <option value="mercedes">Mercedes-Benz</option>
+                            <option value="volkswagen">Volkswagen</option>
+                            <option value="toyota">Toyota</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="year">Year</label>
+                        <select id="year">
+                            <option value="">All Years</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="price">Max Price (Lakhs)</label>
+                        <select id="price">
+                            <option value="">Any Price</option>
+                            <option value="5">Under 5 Lakhs</option>
+                            <option value="10">Under 10 Lakhs</option>
+                            <option value="15">Under 15 Lakhs</option>
+                            <option value="20">Under 20 Lakhs</option>
+                            <option value="30">Under 30 Lakhs</option>
+                            <option value="50">Under 50 Lakhs</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="fuel">Fuel Type</label>
+                        <select id="fuel">
+                            <option value="">All Types</option>
+                            <option value="petrol">Petrol</option>
+                            <option value="diesel">Diesel</option>
+                            <option value="hybrid">Hybrid</option>
+                            <option value="electric">Electric</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-buttons">
+                    <button class="btn btn-secondary" id="resetFilters">Reset</button>
+                    <button class="btn btn-primary" id="applyFilters">Apply Filters</button>
+                </div>
+            </div>
+
+            <div class="sort-options">
+                <div class="view-options">
+                    <span>View:</span>
+                    <button class="active" id="gridView">
+                        <i class="fas fa-th-large"></i>
+                    </button>
+                    <button id="listView">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+                <div class="sort-by">
+                    <label for="sortOptions">Sort by:</label>
+                    <select id="sortOptions">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="mileage-low">Mileage: Low to High</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="car-grid" id="carGrid">
+                <!-- Car Card 1 -->
+                <div class="car-card" data-car-id="1" data-make="tata" data-year="2020" data-price="5" data-fuel="petrol">
+                    <div class="car-image">
+                        <span class="tag">Featured</span>
+                        <img src="nexon img.jpg" alt="Tata Nexon">
+                    </div>
+                    <div class="car-details">
+                        <h3>Tata Nexon 2020</h3>
+                        <p class="price">5 Lakhs</p>
+                        <div class="specs">
+                            <span><i class="fas fa-road"></i> 35,000 miles</span>
+                            <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                            <span><i class="fas fa-cog"></i> Automatic</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Car Card 2 -->
+                <div class="car-card" data-car-id="2" data-make="hyundai" data-year="2021" data-price="10" data-fuel="petrol">
+                    <div class="car-image">
+                        <span class="tag">Sale</span>
+                        <img src="creta.jpg" alt="Hyundai Creta">
+                    </div>
+                    <div class="car-details">
+                        <h3>Hyundai Creta 2021</h3>
+                        <p class="price">10 Lakhs</p>
+                        <div class="specs">
+                            <span><i class="fas fa-road"></i> 28,500 Km</span>
+                            <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                            <span><i class="fas fa-cog"></i> Automatic</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Car Card 3 -->
+                <div class="car-card" data-car-id="3" data-make="honda" data-year="2020" data-price="15" data-fuel="petrol">
+                    <div class="car-image">
+                        <img src="honda city.jpg" alt="Honda City">
+                    </div>
+                    <div class="car-details">
+                        <h3>Honda City</h3>
+                        <p class="price">15 Lakhs</p>
+                        <div class="specs">
+                            <span><i class="fas fa-road"></i> 42,000 Km</span>
+                            <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                            <span><i class="fas fa-cog"></i> Automatic</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Car Card 4 -->
+                <div class="car-card" data-car-id="4" data-make="mahindra" data-year="2021" data-price="17" data-fuel="petrol">
+                    <div class="car-image">
+                        <span class="tag">New Arrival</span>
+                        <img src="Xuv700.jpg" alt="Mahindra XUV700">
+                    </div>
+                    <div class="car-details">
+                        <h3>Mahindra XUV700</h3>
+                        <p class="price">17 Lakhs</p>
+                        <div class="specs">
+                            <span><i class="fas fa-road"></i> 31,200 Km</span>
+                            <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                            <span><i class="fas fa-cog"></i> Automatic</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Car Card 5 -->
+                <div class="car-card" data-car-id="5" data-make="bmw" data-year="2021" data-price="35" data-fuel="petrol">
+                    <div class="car-image">
+                        <img src="Bmw3series.jpg" alt="BMW 3 Series">
+                    </div>
+                    <div class="car-details">
+                        <h3>BMW 3 Series 2021</h3>
+                        <p class="price">35 Lakhs</p>
+                        <div class="specs">
+                            <span><i class="fas fa-road"></i> 22,100 Km</span>
+                            <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                            <span><i class="fas fa-cog"></i> Automatic</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Car Card 6 -->
+                <div class="car-card" data-car-id="6" data-make="mercedes" data-year="2019" data-price="43" data-fuel="petrol">
+                    <div class="car-image">
+                        <span class="tag">Low Mileage</span>
+                        <img src="benzclass.webp" alt="Mercedes-Benz C-Class">
+                    </div>
+                    <div class="car-details">
+                        <h3>Mercedes-Benz C-Class 2019</h3>
+                        <p class="price">43 Lakhs</p>
+                        <div class="specs">
+                            <span><i class="fas fa-road"></i> 18,900 Km</span>
+                            <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                            <span><i class="fas fa-cog"></i> Automatic</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Car Card 7 -->
+                <div class="car-card" data-car-id="7" data-make="volkswagen" data-year="2020" data-price="7" data-fuel="petrol">
+                    <div class="car-image">
+                        <img src="pologt.webp" alt="Volkswagen Polo GT">
+                    </div>
+                    <div class="car-details">
+                        <h3>Volkswagen Polo GT 2020</h3>
+                        <p class="price">7 Lakhs</p>
+                        <div class="specs">
+                            <span><i class="fas fa-road"></i> 25,400 Km</span>
+                            <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                            <span><i class="fas fa-cog"></i> Manual</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Car Card 8 -->
+                <div class="car-card" data-car-id="8" data-make="toyota" data-year="2021" data-price="31" data-fuel="hybrid">
+                    <div class="car-image">
+                        <span class="tag">Hybrid</span>
+                        <img src="fortuner.jpg" alt="Toyota Fortuner">
+                    </div>
+                    <div class="car-details">
+                        <h3>Toyota Fortuner 2021</h3>
+                        <p class="price">31 Lakhs</p>
+                        <div class="specs">
+                            <span><i class="fas fa-road"></i> 12,000 Km</span>
+                            <span><i class="fas fa-gas-pump"></i> Hybrid</span>
+                            <span><i class="fas fa-cog"></i> Automatic</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Car Card 9 -->
+                <div class="car-card" data-car-id="9" data-make="Lamborghini " data-year="2024" data-price="1" data-fuel="hybrid">
+                    <div class="car-image">
+                        <span class="tag">Hybrid</span>
+                        <img src="lambo.jpg" alt="Lamborghini">
+                    </div>
+                    <div class="car-details">
+                         <h3>Lamborghini Aventadore</h3>
+                        <p class="price">1 Crore </p>
+                        <div class="specs">
+                            <span><i class="fas fa-road"></i> 5,000 Km</span>
+                            <span><i class="fas fa-gas-pump"></i> Hybrid</span>
+                            <span><i class="fas fa-cog"></i> Automatic</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- List View (Hidden by default) -->
+            <div class="car-list" id="carList"></div>
+            
+          
+        </section>
+    </main>
+
+    <!-- Car Details Modal -->
+    <div id="carModal" class="car-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <img id="modalImage" src="" alt="">
+            </div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-price" id="modalPrice"></p>
+                
+                <div class="modal-specs" id="modalSpecs">
+                    <!-- Specs will be dynamically inserted here -->
+                </div>
+                
+                <div class="modal-description" id="modalDescription">
+                    <!-- Description will be dynamically inserted here -->
+                </div>
+                
+              
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section about">
+                    <h3>About CarTrade</h3>
+                    <p>CarTrade is your trusted source for quality second-hand cars. We've been connecting buyers with their perfect vehicles since 2025.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="listings.html">Browse Cars</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Car Street, India</p>
+                    <p><i class="fas fa-phone"></i> +91(8765678876)</p>
+                    <p><i class="fas fa-envelope"></i> info@cartrade.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 9:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CarTrade. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Car data with detailed information
+        const carData = {
+            1: {
+                title: "Tata Nexon 2020",
+                price: "5 Lakhs",
+                image: "nexon img.jpg",
+                specs: [
+                    { icon: "fa-road", label: "Mileage:", value: "35,000 miles" },
+                    { icon: "fa-gas-pump", label: "Fuel Type:", value: "Petrol" },
+                    { icon: "fa-cog", label: "Transmission:", value: "Automatic" },
+                    { icon: "fa-calendar", label: "Year:", value: "2020" },
+                    { icon: "fa-car", label: "Body Type:", value: "SUV" },
+                    { icon: "fa-users", label: "Seats:", value: "5" },
+                    { icon: "fa-palette", label: "Color:", value: "Red" },
+                    { icon: "fa-tachometer-alt", label: "Engine:", value: "1.2L Turbocharged" }
+                ],
+                description: "The Tata Nexon is a compact SUV that offers a perfect blend of style, comfort, and performance. This 2020 model is in excellent condition with low mileage and has been well-maintained by its previous owner. The car features a spacious interior with modern amenities, advanced safety features, and a powerful yet fuel-efficient engine. With its bold design and reliable performance, the Nexon is an ideal choice for both city driving and weekend getaways."
+            },
+            2: {
+                title: "Hyundai Creta 2021",
+                price: "10 Lakhs",
+                image: "creta.jpg",
+                specs: [
+                    { icon: "fa-road", label: "Mileage:", value: "28,500 Km" },
+                    { icon: "fa-gas-pump", label: "Fuel Type:", value: "Petrol" },
+                    { icon: "fa-cog", label: "Transmission:", value: "Automatic" },
+                    { icon: "fa-calendar", label: "Year:", value: "2021" },
+                    { icon: "fa-car", label: "Body Type:", value: "SUV" },
+                    { icon: "fa-users", label: "Seats:", value: "5" },
+                    { icon: "fa-palette", label: "Color:", value: "Black" },
+                    { icon: "fa-tachometer-alt", label: "Engine:", value: "1.5L Petrol" }
+                ],
+                description: "The Hyundai Creta is a popular compact SUV known for its stylish design, comfortable ride, and feature-rich cabin. This 2021 model comes with a host of modern features including a touchscreen infotainment system, automatic climate control, and advanced safety features. The car has been regularly serviced and is in pristine condition. Its spacious interior and smooth driving experience make it perfect for families and daily commuters alike."
+            },
+            3: {
+                title: "Honda City",
+                price: "15 Lakhs",
+                image: "honda city.jpg",
+                specs: [
+                    { icon: "fa-road", label: "Mileage:", value: "42,000 Km" },
+                    { icon: "fa-gas-pump", label: "Fuel Type:", value: "Petrol" },
+                    { icon: "fa-cog", label: "Transmission:", value: "Automatic" },
+                    { icon: "fa-calendar", label: "Year:", value: "2020" },
+                    { icon: "fa-car", label: "Body Type:", value: "Sedan" },
+                    { icon: "fa-users", label: "Seats:", value: "5" },
+                    { icon: "fa-palette", label: "Color:", value: "Blue " },
+                    { icon: "fa-tachometer-alt", label: "Engine:", value: "1.5L i-VTEC" }
+                ],
+                description: "The Honda City is a renowned sedan that offers a perfect combination of reliability, comfort, and efficiency. This model features a spacious and well-appointed cabin with premium materials and advanced technology. The car delivers a smooth and responsive driving experience with excellent fuel economy. With Honda's reputation for durability and low maintenance costs, this City is an excellent choice for those seeking a dependable and comfortable family car."
+            },
+            4: {
+                title: "Mahindra XUV700",
+                price: "17 Lakhs",
+                image: "Xuv700.jpg",
+                specs: [
+                    { icon: "fa-road", label: "Mileage:", value: "31,200 Km" },
+                    { icon: "fa-gas-pump", label: "Fuel Type:", value: "Petrol" },
+                    { icon: "fa-cog", label: "Transmission:", value: "Automatic" },
+                    { icon: "fa-calendar", label: "Year:", value: "2021" },
+                    { icon: "fa-car", label: "Body Type:", value: "SUV" },
+                    { icon: "fa-users", label: "Seats:", value: "7" },
+                    { icon: "fa-palette", label: "Color:", value: "Mate Black" },
+                    { icon: "fa-tachometer-alt", label: "Engine:", value: "2.0L mStallion" }
+                ],
+                description: "The Mahindra XUV700 is a feature-packed SUV that offers premium amenities at an affordable price point. This model boasts a bold design, a luxurious interior with advanced features like a large touchscreen display, connected car technology, and a comprehensive suite of safety features including ADAS. The powerful engine delivers impressive performance both on and off the road. With its 7-seater configuration, the XUV700 is perfect for large families and adventure enthusiasts."
+            },
+            5: {
+                title: "BMW 3 Series 2021",
+                price: "35 Lakhs",
+                image: "Bmw3series.jpg",
+                specs: [
+                    { icon: "fa-road", label: "Mileage:", value: "22,100 Km" },
+                    { icon: "fa-gas-pump", label: "Fuel Type:", value: "Petrol" },
+                    { icon: "fa-cog", label: "Transmission:", value: "Automatic" },
+                    { icon: "fa-calendar", label: "Year:", value: "2021" },
+                    { icon: "fa-car", label: "Body Type:", value: "Sedan" },
+                    { icon: "fa-users", label: "Seats:", value: "5" },
+                    { icon: "fa-palette", label: "Color:", value: "Blue" },
+                    { icon: "fa-tachometer-alt", label: "Engine:", value: "2.0L TwinPower Turbo" }
+                ],
+                description: "The BMW 3 Series is the benchmark for luxury sports sedans, offering a perfect balance of performance, comfort, and technology. This 2021 model features BMW's latest design language with a modern interior that includes a dual-screen digital cockpit, premium materials, and advanced driver assistance systems. The car delivers exhilarating performance with precise handling and a smooth ride. With its prestigious badge and exceptional driving dynamics, this 3 Series is for those who appreciate automotive excellence."
+            },
+            6: {
+                title: "Mercedes-Benz C-Class 2019",
+                price: "43 Lakhs",
+                image: "benzclass.webp",
+                specs: [
+                    { icon: "fa-road", label: "Mileage:", value: "18,900 Km" },
+                    { icon: "fa-gas-pump", label: "Fuel Type:", value: "Petrol" },
+                    { icon: "fa-cog", label: "Transmission:", value: "Automatic" },
+                    { icon: "fa-calendar", label: "Year:", value: "2019" },
+                    { icon: "fa-car", label: "Body Type:", value: "Sedan" },
+                    { icon: "fa-users", label: "Seats:", value: "5" },
+                    { icon: "fa-palette", label: "Color:", value: "Black" },
+                    { icon: "fa-tachometer-alt", label: "Engine:", value: "2.0L Turbocharged" }
+                ],
+                description: "The Mercedes-Benz C-Class represents the pinnacle of compact luxury sedans, combining elegant design with cutting-edge technology and exceptional comfort. This 2019 model features a sophisticated interior with premium materials, ambient lighting, and the latest MBUX infotainment system. The car delivers a refined and comfortable ride with impressive performance when needed. With its low mileage and impeccable maintenance history, this C-Class offers the prestige of a Mercedes-Benz at an attractive price point."
+            },
+            7: {
+                title: "Volkswagen Polo GT 2020",
+                price: "7 Lakhs",
+                image: "pologt.webp",
+                specs: [
+                    { icon: "fa-road", label: "Mileage:", value: "25,400 Km" },
+                    { icon: "fa-gas-pump", label: "Fuel Type:", value: "Petrol" },
+                    { icon: "fa-cog", label: "Transmission:", value: "Manual" },
+                    { icon: "fa-calendar", label: "Year:", value: "2020" },
+                    { icon: "fa-car", label: "Body Type:", value: "Hatchback" },
+                    { icon: "fa-users", label: "Seats:", value: "5" },
+                    { icon: "fa-palette", label: "Color:", value: "Red" },
+                    { icon: "fa-tachometer-alt", label: "Engine:", value: "1.0L TSI" }
+                ],
+                description: "The Volkswagen Polo GT is a performance-oriented hatchback that offers engaging driving dynamics and premium build quality. This 2020 model features a turbocharged engine that delivers peppy performance while maintaining good fuel efficiency. The car's well-built interior offers comfortable seating and modern features. With its precise handling and responsive steering, the Polo GT is perfect for driving enthusiasts who want a fun-to-drive car for daily use."
+            },
+            8: {
+                title: "Toyota Fortuner 2021",
+                price: "31 Lakhs",
+                image: "fortuner.jpg",
+                specs: [
+                    { icon: "fa-road", label: "Mileage:", value: "12,000 Km" },
+                    { icon: "fa-gas-pump", label: "Fuel Type:", value: "Hybrid" },
+                    { icon: "fa-cog", label: "Transmission:", value: "Automatic" },
+                    { icon: "fa-calendar", label: "Year:", value: "2021" },
+                    { icon: "fa-car", label: "Body Type:", value: "SUV" },
+                    { icon: "fa-users", label: "Seats:", value: "7" },
+                    { icon: "fa-palette", label: "Color:", value: "Super White" },
+                    { icon: "fa-tachometer-alt", label: "Engine:", value: "2.8L Hybrid" }
+                ],
+                description: "The Toyota Fortuner is a rugged and reliable SUV known for its durability, off-road capability, and low maintenance costs. This 2021 hybrid model offers improved fuel efficiency without compromising on performance. The car features a spacious and practical interior with three rows of seating, making it ideal for large families. With Toyota's reputation for reliability and excellent resale value, this Fortuner is a smart choice for those seeking a dependable SUV for both urban and adventure driving."
+            },
+            9: {
+                title: "Lamborghini Aventadore",
+                price: "1 crore",
+                image: "lambo.jpg",
+                specs: [
+                    { icon: "fa-road", label: "Mileage:", value: "12,300 Km" },
+                    { icon: "fa-gas-pump", label: "Fuel Type:", value: "Hybrid" },
+                    { icon: "fa-cog", label: "Transmission:", value: "Automatic" },
+                    { icon: "fa-calendar", label: "Year:", value: "2022" },
+                    { icon: "fa-car", label: "Body Type:", value: "SUV" },
+                    { icon: "fa-users", label: "Seats:", value: "7" },
+                    { icon: "fa-palette", label: "Color:", value: "Metallic Grey" },
+                    { icon: "fa-tachometer-alt", label: "Engine:", value: "2.8L Hybrid" }
+                ],
+                description: "This 2022 Lamborghini Car is a masterpiece of engineering and style, boasting ultra-low mileage and a pristine condition that reflects its elite pedigree. Backed by a full service history, it’s equipped with cutting-edge features including a high-resolution touchscreen infotainment system, adaptive cruise control, and a panoramic sunroof that amplifies the driving thrill."
+            }
+        };
+
+        // Get DOM elements
+        const carModal = document.getElementById('carModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalImage = document.getElementById('modalImage');
+        const modalSpecs = document.getElementById('modalSpecs');
+        const modalDescription = document.getElementById('modalDescription');
+        const carGrid = document.getElementById('carGrid');
+        const carList = document.getElementById('carList');
+        const gridView = document.getElementById('gridView');
+        const listView = document.getElementById('listView');
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const applyFilters = document.getElementById('applyFilters');
+        const resetFilters = document.getElementById('resetFilters');
+        const sortOptions = document.getElementById('sortOptions');
+        
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('show');
+            const icon = this.querySelector('i');
+            if (navMenu.classList.contains('show')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('show');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+        
+        // View toggle functionality
+        gridView.addEventListener('click', function() {
+            gridView.classList.add('active');
+            listView.classList.remove('active');
+            carGrid.classList.remove('hidden');
+            carList.classList.remove('active');
+        });
+        
+        listView.addEventListener('click', function() {
+            listView.classList.add('active');
+            gridView.classList.remove('active');
+            carGrid.classList.add('hidden');
+            carList.classList.add('active');
+            populateListView();
+        });
+        
+        // Populate list view
+        function populateListView() {
+            carList.innerHTML = '';
+            document.querySelectorAll('.car-card').forEach(card => {
+                const clone = card.cloneNode(true);
+                carList.appendChild(clone);
+            });
+            
+            // Add click event to cloned cards
+            carList.querySelectorAll('.car-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const carId = this.getAttribute('data-car-id');
+                    showCarDetails(carId);
+                });
+            });
+        }
+        
+        // Add click event to all car cards
+        document.querySelectorAll('.car-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const carId = this.getAttribute('data-car-id');
+                showCarDetails(carId);
+            });
+        });
+        
+        // Function to show car details in modal
+        function showCarDetails(carId) {
+            const car = carData[carId];
+            
+            if (!car) return;
+            
+            // Set modal content
+            modalTitle.textContent = car.title;
+            modalPrice.textContent = car.price;
+            modalImage.src = car.image;
+            modalImage.alt = car.title;
+            modalDescription.textContent = car.description;
+            
+            // Clear and populate specs
+            modalSpecs.innerHTML = '';
+            car.specs.forEach(spec => {
+                const specItem = document.createElement('div');
+                specItem.className = 'spec-item';
+                specItem.innerHTML = `
+                    <i class="fas ${spec.icon}"></i>
+                    <span class="spec-label">${spec.label}</span>
+                    <span>${spec.value}</span>
+                `;
+                modalSpecs.appendChild(specItem);
+            });
+            
+            // Show modal
+            carModal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Close modal when clicking the close button
+        closeModal.addEventListener('click', function() {
+            carModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modal when clicking outside of modal content
+        window.addEventListener('click', function(event) {
+            if (event.target === carModal) {
+                carModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Search functionality
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+        
+        function performSearch() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const cards = document.querySelectorAll('.car-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                if (title.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // If list view is active, update it
+            if (carList.classList.contains('active')) {
+                populateListView();
+            }
+        }
+        
+        // Filter functionality
+        applyFilters.addEventListener('click', function() {
+            const make = document.getElementById('make').value;
+            const year = document.getElementById('year').value;
+            const price = document.getElementById('price').value;
+            const fuel = document.getElementById('fuel').value;
+            
+            const cards = document.querySelectorAll('.car-card');
+            
+            cards.forEach(card => {
+                let show = true;
+                
+                if (make && card.getAttribute('data-make') !== make) {
+                    show = false;
+                }
+                
+                if (year && card.getAttribute('data-year') !== year) {
+                    show = false;
+                }
+                
+                if (price && parseInt(card.getAttribute('data-price')) > parseInt(price)) {
+                    show = false;
+                }
+                
+                if (fuel && card.getAttribute('data-fuel') !== fuel) {
+                    show = false;
+                }
+                
+                card.style.display = show ? 'block' : 'none';
+            });
+            
+            // If list view is active, update it
+            if (carList.classList.contains('active')) {
+                populateListView();
+            }
+        });
+        
+        // Reset filters
+        resetFilters.addEventListener('click', function() {
+            document.getElementById('make').value = '';
+            document.getElementById('year').value = '';
+            document.getElementById('price').value = '';
+            document.getElementById('fuel').value = '';
+            searchInput.value = '';
+            
+            const cards = document.querySelectorAll('.car-card');
+            cards.forEach(card => {
+                card.style.display = 'block';
+            });
+            
+            // If list view is active, update it
+            if (carList.classList.contains('active')) {
+                populateListView();
+            }
+        });
+        
+        // Sort functionality
+        sortOptions.addEventListener('change', function() {
+            const sortBy = this.value;
+            const cards = Array.from(document.querySelectorAll('.car-card'));
+            
+            cards.sort((a, b) => {
+                switch(sortBy) {
+                    case 'price-low':
+                        return parseInt(a.getAttribute('data-price')) - parseInt(b.getAttribute('data-price'));
+                    case 'price-high':
+                        return parseInt(b.getAttribute('data-price')) - parseInt(a.getAttribute('data-price'));
+                    case 'newest':
+                        return parseInt(b.getAttribute('data-year')) - parseInt(a.getAttribute('data-year'));
+                    case 'oldest':
+                        return parseInt(a.getAttribute('data-year')) - parseInt(b.getAttribute('data-year'));
+                    default:
+                        return 0;
+                }
+            });
+            
+            // Re-append sorted cards
+            const parent = cards[0].parentNode;
+            cards.forEach(card => parent.appendChild(card));
+            
+            // If list view is active, update it
+            if (carList.classList.contains('active')) {
+                populateListView();
+            }
+        });
+        
+        // Pagination functionality
+        document.querySelectorAll('.page-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.page-link').forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Scroll to top of listings
+                document.querySelector('.sort-options').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Responsive adjustments
+        function handleResize() {
+            if (window.innerWidth < 768) {
+                // Mobile adjustments
+                if (carList.classList.contains('active')) {
+                    document.querySelectorAll('.car-list .car-card').forEach(card => {
+                        card.style.flexDirection = 'column';
+                    });
+                }
+            } else {
+                // Desktop adjustments
+                if (carList.classList.contains('active')) {
+                    document.querySelectorAll('.car-list .car-card').forEach(card => {
+                        card.style.flexDirection = 'row';
+                    });
+                }
+            }
+        }
+        
+        // Initial call and add resize listener
+        handleResize();
+        window.addEventListener('resize', handleResize);
+    </script>
+</body>
+</html>

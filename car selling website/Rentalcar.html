@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CarTrade - Vehicle Rental Services</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      /* Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f8f9fa;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* Header Styles */
+      header {
+        background-color: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+      }
+
+      .logo h1 {
+        font-size: 1.8rem;
+        color: #333;
+      }
+
+      .logo h1 span {
+        color: #e63946;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        position: relative;
+      }
+
+      nav a:hover,
+      nav a.active {
+        color: #e63946;
+      }
+
+      nav a.active::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: #e63946;
+      }
+
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #333;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("carbgimg123.jpg") center/cover no-repeat;
+        color: #fff;
+        padding: 100px 0;
+        text-align: center;
+      }
+
+      .hero-content h1 {
+        font-size: 2.7rem;
+        margin-bottom: 15px;
+      }
+
+      .hero-content p {
+        font-size: 1.5rem;
+        max-width: 600px;
+        margin: 0 auto 30px;
+      }
+
+      /* Section Styles */
+      .section-title {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 40px;
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background-color: #e63946;
+      }
+
+      /* Category Tabs */
+      .category-tabs {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .category-tab {
+        padding: 10px 20px;
+        background-color: #f1f1f1;
+        border: none;
+        border-radius: 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .category-tab.active {
+        background-color: #e63946;
+        color: white;
+      }
+
+      .category-tab:hover {
+        background-color: #d62828;
+        color: white;
+      }
+
+      /* Rental Vehicles Section */
+      .rental-vehicles {
+        padding: 80px 0;
+        background-color: #fff;
+      }
+
+      .vehicle-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .vehicle-card {
+        background-color: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+      }
+
+      .vehicle-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .vehicle-image {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+      }
+
+      .vehicle-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .vehicle-card:hover .vehicle-image img {
+        transform: scale(1.05);
+      }
+
+      .tag {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background-color: #e63946;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .vehicle-details {
+        padding: 20px;
+      }
+
+      .vehicle-details h3 {
+        margin: 0 0 10px;
+        font-size: 1.2rem;
+      }
+
+      .price {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #e63946;
+        margin: 0 0 15px;
+      }
+
+      .price span {
+        font-size: 0.9rem;
+        color: #666;
+        font-weight: 400;
+      }
+
+      .specs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      .specs span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .rental-btn {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        background-color: #e63946;
+        color: white;
+        text-align: center;
+        border: none;
+        border-radius: 4px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .rental-btn:hover {
+        background-color: #d62828;
+      }
+
+      /* Rental Process Section */
+      .rental-process {
+        padding: 80px 0;
+        background-color: #f8f9fa;
+      }
+
+      .process-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .step {
+        text-align: center;
+        padding: 30px 20px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+      }
+
+      .step:hover {
+        transform: translateY(-5px);
+      }
+
+      .step-number {
+        width: 50px;
+        height: 50px;
+        margin: 0 auto 20px;
+        background-color: #e63946;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      .step h3 {
+        margin-bottom: 15px;
+        font-size: 1.3rem;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #333;
+        color: #fff;
+        padding: 50px 0 20px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .footer-section h3 {
+        margin-bottom: 20px;
+        font-size: 1.3rem;
+      }
+
+      .footer-section p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-section a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-section a:hover {
+        color: #e63946;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        transition: background-color 0.3s ease;
+      }
+
+      .social-links a:hover {
+        background-color: #e63946;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #ccc;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        width: 90%;
+        max-width: 500px;
+        position: relative;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #666;
+      }
+
+      .close-modal:hover {
+        color: #e63946;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 1rem;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #e63946;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      .submit-btn {
+        background-color: #e63946;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 4px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width: 100%;
+      }
+
+      .submit-btn:hover {
+        background-color: #d62828;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 992px) {
+        .hero-content h1 {
+          font-size: 2.2rem;
+        }
+
+        .vehicle-grid {
+          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        header .container {
+          padding: 10px 15px;
+        }
+
+        .logo h1 {
+          font-size: 1.5rem;
+        }
+
+        nav ul {
+          position: fixed;
+          top: 70px;
+          left: 0;
+          width: 100%;
+          background-color: #fff;
+          flex-direction: column;
+          padding: 20px;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+          transform: translateY(-100%);
+          opacity: 0;
+          visibility: hidden;
+          transition: all 0.3s ease;
+        }
+
+        nav ul.show {
+          transform: translateY(0);
+          opacity: 1;
+          visibility: visible;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        .hero {
+          padding: 80px 0;
+        }
+
+        .hero-content h1 {
+          font-size: 2rem;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero {
+          padding: 60px 0;
+        }
+
+        .hero-content h1 {
+          font-size: 1.8rem;
+        }
+
+        .section-title {
+          font-size: 1.8rem;
+        }
+
+        .vehicle-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">
+          <h1>Car<span>Trade</span></h1>
+        </div>
+        <nav>
+          <ul id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Browsecars.html">Browse Cars</a></li>
+            <li>
+              <a href="Rentalcar.html" class="active" id="rentalLink"
+                >Vehicle Rental</a
+              >
+            </li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </nav>
+        <button class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Premium Vehicle Rental Services</h1>
+          <p>
+            Find the perfect car, scooter, or bike for your journey at
+            affordable rates
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rental-vehicles">
+      <div class="container">
+        <h2 class="section-title">Available Rental Vehicles</h2>
+
+        <div class="category-tabs">
+          <button class="category-tab active" data-category="all">
+            All Vehicles
+          </button>
+          <button class="category-tab" data-category="car">Cars</button>
+          <button class="category-tab" data-category="scooter">Scooters</button>
+          <button class="category-tab" data-category="bike">Bikes</button>
+        </div>
+
+        <div class="vehicle-grid" id="vehicleGrid">
+          <!-- Cars -->
+          <div class="vehicle-card" data-category="car">
+            <div class="vehicle-image">
+              <span class="tag">Economy</span>
+              <img src="economy car.jpg" alt="Maruti Swift" />
+            </div>
+            <div class="vehicle-details">
+              <h3>Maruti Alto</h3>
+              <p class="price">₹1,500 <span>/day</span></p>
+              <div class="specs">
+                <span><i class="fas fa-users"></i> 5 Seats</span>
+                <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                <span><i class="fas fa-cog"></i> Manual</span>
+              </div>
+              <button
+                class="rental-btn"
+                data-vehicle="Maruti Swift"
+                data-price="1500"
+                data-type="Car"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+
+          <div class="vehicle-card" data-category="car">
+            <div class="vehicle-image">
+              <span class="tag">Premium</span>
+              <img src="inovacrysta.avif" alt="Toyota Innova" />
+            </div>
+            <div class="vehicle-details">
+              <h3>Toyota Innova Crysta</h3>
+              <p class="price">₹3,500 <span>/day</span></p>
+              <div class="specs">
+                <span><i class="fas fa-users"></i> 7 Seats</span>
+                <span><i class="fas fa-gas-pump"></i> Diesel</span>
+                <span><i class="fas fa-cog"></i> Automatic</span>
+              </div>
+              <button
+                class="rental-btn"
+                data-vehicle="Toyota Innova Crysta"
+                data-price="3500"
+                data-type="Car"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+
+          <div class="vehicle-card" data-category="car">
+            <div class="vehicle-image">
+              <span class="tag">Luxury</span>
+              <img src="honda city.jpg" alt="Honda City" />
+            </div>
+            <div class="vehicle-details">
+              <h3>Honda City</h3>
+              <p class="price">₹5,000 <span>/day</span></p>
+              <div class="specs">
+                <span><i class="fas fa-users"></i> 5 Seats</span>
+                <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                <span><i class="fas fa-cog"></i> Automatic</span>
+              </div>
+              <button
+                class="rental-btn"
+                data-vehicle="Honda City"
+                data-price="5000"
+                data-type="Car"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+
+          <div class="vehicle-card" data-category="car">
+            <div class="vehicle-image">
+              <span class="tag">Compact</span>
+              <img src="nexon img.jpg" alt="Tata Tiago" />
+            </div>
+            <div class="vehicle-details">
+              <h3>Tata Nexon</h3>
+              <p class="price">₹1,200 <span>/day</span></p>
+              <div class="specs">
+                <span><i class="fas fa-users"></i> 5 Seats</span>
+                <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                <span><i class="fas fa-cog"></i> Manual</span>
+              </div>
+              <button
+                class="rental-btn"
+                data-vehicle="Tata Tiago"
+                data-price="1200"
+                data-type="Car"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+
+          <!-- Scooters -->
+          <div class="vehicle-card" data-category="scooter">
+            <div class="vehicle-image">
+              <span class="tag">Popular</span>
+              <img src="activa6g.avif" alt="Honda Activa 6G" />
+            </div>
+            <div class="vehicle-details">
+              <h3>Honda Activa 6G</h3>
+              <p class="price">₹500 <span>/day</span></p>
+              <div class="specs">
+                <span><i class="fas fa-user"></i> 2 Seats</span>
+                <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                <span><i class="fas fa-tachometer-alt"></i> 110 cc</span>
+              </div>
+              <button
+                class="rental-btn"
+                data-vehicle="Honda Activa 6G"
+                data-price="500"
+                data-type="Scooter"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+
+          <div class="vehicle-card" data-category="scooter">
+            <div class="vehicle-image">
+              <span class="tag">Electric</span>
+              <img src="olas1.webp" alt="Ola Electric Scooter" />
+            </div>
+            <div class="vehicle-details">
+              <h3>Ola S1 Pro</h3>
+              <p class="price">₹600 <span>/day</span></p>
+              <div class="specs">
+                <span><i class="fas fa-user"></i> 2 Seats</span>
+                <span><i class="fas fa-battery-full"></i> Electric</span>
+                <span><i class="fas fa-tachometer-alt"></i> 181 km range</span>
+              </div>
+              <button
+                class="rental-btn"
+                data-vehicle="Ola S1 Pro"
+                data-price="600"
+                data-type="Scooter"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+
+          <div class="vehicle-card" data-category="scooter">
+            <div class="vehicle-image">
+              <span class="tag">Premium</span>
+              <img
+                src="https://picsum.photos/seed/vespa/400/300.jpg"
+                alt="Vespa"
+              />
+            </div>
+            <div class="vehicle-details">
+              <h3>Vespa Sprint</h3>
+              <p class="price">₹800 <span>/day</span></p>
+              <div class="specs">
+                <span><i class="fas fa-user"></i> 2 Seats</span>
+                <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                <span><i class="fas fa-tachometer-alt"></i> 150 cc</span>
+              </div>
+              <button
+                class="rental-btn"
+                data-vehicle="Vespa Sprint"
+                data-price="800"
+                data-type="Scooter"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+
+          <div class="vehicle-card" data-category="scooter">
+            <div class="vehicle-image">
+              <span class="tag">Budget</span>
+              <img src="jupiter.webp" alt="TVS Jupiter" />
+            </div>
+            <div class="vehicle-details">
+              <h3>TVS Jupiter</h3>
+              <p class="price">₹450 <span>/day</span></p>
+              <div class="specs">
+                <span><i class="fas fa-user"></i> 2 Seats</span>
+                <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                <span><i class="fas fa-tachometer-alt"></i> 110 cc</span>
+              </div>
+              <button
+                class="rental-btn"
+                data-vehicle="TVS Jupiter"
+                data-price="450"
+                data-type="Scooter"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+
+          <!-- Bikes -->
+          <div class="vehicle-card" data-category="bike">
+            <div class="vehicle-image">
+              <span class="tag">Sport</span>
+              <img src="ns200.webp" alt="Bajaj Pulsar NS200" />
+            </div>
+            <div class="vehicle-details">
+              <h3>Bajaj Pulsar NS200</h3>
+              <p class="price">₹900 <span>/day</span></p>
+              <div class="specs">
+                <span><i class="fas fa-user"></i> 2 Seats</span>
+                <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                <span><i class="fas fa-tachometer-alt"></i> 200 cc</span>
+              </div>
+              <button
+                class="rental-btn"
+                data-vehicle="Bajaj Pulsar NS200"
+                data-price="900"
+                data-type="Bike"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+
+          <div class="vehicle-card" data-category="bike">
+            <div class="vehicle-image">
+              <span class="tag">Cruiser</span>
+              <img src="classic350.avif" alt="Royal Enfield Classic 350" />
+            </div>
+            <div class="vehicle-details">
+              <h3>Royal Enfield Classic 350</h3>
+              <p class="price">₹1,200 <span>/day</span></p>
+              <div class="specs">
+                <span><i class="fas fa-user"></i> 2 Seats</span>
+                <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                <span><i class="fas fa-tachometer-alt"></i> 350 cc</span>
+              </div>
+              <button
+                class="rental-btn"
+                data-vehicle="Royal Enfield Classic 350"
+                data-price="1200"
+                data-type="Bike"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rental-process">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="process-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Choose Your Vehicle</h3>
+            <p>
+              Browse our wide selection of cars, scooters, and bikes and select
+              the one that best fits your needs.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Book Online</h3>
+            <p>
+              Fill out our simple booking form with your details and preferred
+              dates.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Pick Up & Drive</h3>
+            <p>
+              Collect your vehicle from our location and enjoy your journey with
+              peace of mind.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <h3>Return</h3>
+            <p>
+              Return the vehicle at the agreed time and location. It's that
+              simple!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rental Booking Modal -->
+    <div id="rentalModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <h2>Book Your Rental Vehicle</h2>
+        <form id="rentalForm">
+          <div class="form-group">
+            <label for="vehicleType">Vehicle Type</label>
+            <input type="text" id="vehicleType" name="vehicleType" readonly />
+          </div>
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required />
+          </div>
+          <div class="form-group">
+            <label for="licenseNumber">License Number</label>
+            <input
+              type="text"
+              id="licenseNumber"
+              name="licenseNumber"
+              required
+            />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pickupDate">Pickup Date</label>
+              <input type="date" id="pickupDate" name="pickupDate" required />
+            </div>
+            <div class="form-group">
+              <label for="returnDate">Return Date</label>
+              <input type="date" id="returnDate" name="returnDate" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="pickupLocation">Pickup Location</label>
+            <select id="pickupLocation" name="pickupLocation" required>
+              <option value="">Select Location</option>
+              <option value="airport">Airport</option>
+              <option value="downtown">Downtown Office</option>
+              <option value="railway">Railway Station</option>
+              <option value="hotel">Hotel Delivery</option>
+            </select>
+          </div>
+          <button type="submit" class="submit-btn">Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section about">
+            <h3>About CarTrade</h3>
+            <p>
+              CarTrade is your trusted source for quality second-hand cars and
+              vehicle rental services. We've been connecting customers with
+              their perfect vehicles since 2025.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="footer-section links">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="Browsecars.html">Browse Cars</a></li>
+              <li><a href="Rentalcar.html">Vehicle Rental</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+            </ul>
+          </div>
+          <div class="footer-section contact">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Car Street, India</p>
+            <p><i class="fas fa-phone"></i> +91(8765678876)</p>
+            <p><i class="fas fa-envelope"></i> info@cartrade.com</p>
+            <p><i class="fas fa-clock"></i> Mon-Sat: 9:00 AM - 6:00 PM</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 CarTrade. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      document
+        .getElementById("menuToggle")
+        .addEventListener("click", function () {
+          document.getElementById("navMenu").classList.toggle("show");
+          const icon = this.querySelector("i");
+          if (document.getElementById("navMenu").classList.contains("show")) {
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-times");
+          } else {
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+          }
+        });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll("nav a").forEach((link) => {
+        link.addEventListener("click", function () {
+          document.getElementById("navMenu").classList.remove("show");
+          const icon = document.querySelector(".menu-toggle i");
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        });
+      });
+
+      // Category filter functionality
+      const categoryTabs = document.querySelectorAll(".category-tab");
+      const vehicleCards = document.querySelectorAll(".vehicle-card");
+
+      categoryTabs.forEach((tab) => {
+        tab.addEventListener("click", function () {
+          // Update active tab
+          categoryTabs.forEach((t) => t.classList.remove("active"));
+          this.classList.add("active");
+
+          // Filter vehicles
+          const category = this.getAttribute("data-category");
+          vehicleCards.forEach((card) => {
+            if (
+              category === "all" ||
+              card.getAttribute("data-category") === category
+            ) {
+              card.style.display = "block";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+
+      // Rental modal functionality
+      const rentalModal = document.getElementById("rentalModal");
+      const rentalForm = document.getElementById("rentalForm");
+      const closeModalBtn = document.getElementById("closeModal");
+      const vehicleTypeInput = document.getElementById("vehicleType");
+
+      // Open modal when rental button is clicked
+      document.querySelectorAll(".rental-btn").forEach((button) => {
+        button.addEventListener("click", function () {
+          const vehicleName = this.getAttribute("data-vehicle");
+          const vehiclePrice = this.getAttribute("data-price");
+          const vehicleType = this.getAttribute("data-type");
+          vehicleTypeInput.value = `${vehicleType}: ${vehicleName} - ₹${vehiclePrice}/day`;
+          rentalModal.style.display = "flex";
+        });
+      });
+
+      // Close modal when close button is clicked
+      closeModalBtn.addEventListener("click", function () {
+        rentalModal.style.display = "none";
+      });
+
+      // Close modal when clicking outside of it
+      window.addEventListener("click", function (event) {
+        if (event.target === rentalModal) {
+          rentalModal.style.display = "none";
+        }
+      });
+
+      // Set minimum date to today for date inputs
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("pickupDate").setAttribute("min", today);
+      document.getElementById("returnDate").setAttribute("min", today);
+
+      // Ensure return date is after pickup date
+      document
+        .getElementById("pickupDate")
+        .addEventListener("change", function () {
+          document.getElementById("returnDate").setAttribute("min", this.value);
+        });
+
+      //rental form subbmission
+
+      document
+        .getElementById("rentalForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          // Collect form data
+          const bookingData = {
+            vehicleType: document.getElementById("vehicleType").value,
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value, // ✅ Matches backend field
+            licenseNumber: document.getElementById("licenseNumber").value,
+            pickupDate: document.getElementById("pickupDate").value,
+            returnDate: document.getElementById("returnDate").value,
+            pickupLocation: document.getElementById("pickupLocation").value,
+          };
+
+          console.log("📦 Data being sent:", bookingData);
+
+          try {
+            const response = await fetch(
+              "http://localhost:5000/cartrade/book",
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(bookingData),
+              }
+            );
+
+            const data = await response.json();
+            if (response.ok) {
+              alert(data.message);
+              console.log("Server response:", data);
+              document.getElementById("rentalForm").reset();
+              rentalModal.style.display = "none";
+            } else {
+              alert(data.message);
+              console.error("Error:", data);
+            }
+          } catch (error) {
+            console.error(" Network error:", error);
+            alert("Something went wrong. Please try again.");
+          }
+        });
+    </script>
+  </body>
+</html>
